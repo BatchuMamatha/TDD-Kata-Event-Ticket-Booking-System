@@ -21,6 +21,16 @@ export function errorHandler(
     return;
   }
 
+  if (err instanceof SyntaxError && 'status' in err && err.status === 400) {
+    res.status(400).json({
+      error: {
+        code: 'BAD_REQUEST',
+        message: 'Malformed JSON request body'
+      }
+    });
+    return;
+  }
+
   const message =
     process.env.NODE_ENV === 'production'
       ? 'Internal server error'

@@ -24,25 +24,18 @@ export class AuthService {
   ) {}
 
   async register(input: RegisterInput): Promise<AuthResult> {
-    const normalizedEmail = input.email.trim().toLowerCase();
+    const normalizedEmail = this.normalizeEmail(input.email);
     const existing = this.userRepo.findByEmail(normalizedEmail);
     if (existing) {
       throw new ConflictError('An account with this email already exists');
     }
 
-    const passwordHash = await bcrypt.hash(input.password, SALT_ROUNDS);
-    const created = this.userRepo.create({
-      name: input.name.trim(),
-      email: normalizedEmail,
-      passwordHash,
-      role: 'user'
-    });
-
+    const created = await this.createUserWithRole(input, normalizedEmail, 'user');
     return this.buildAuthResult(created);
   }
 
   async login(input: LoginInput): Promise<AuthResult> {
-    const normalizedEmail = input.email.trim().toLowerCase();
+    const normalizedEmail = this.normalizeEmail(input.email);
     const user = this.userRepo.findByEmail(normalizedEmail);
 
     if (!user) {
@@ -58,21 +51,32 @@ export class AuthService {
   }
 
   async ensureAdmin(input: RegisterInput): Promise<PublicUser> {
-    const normalizedEmail = input.email.trim().toLowerCase();
+    const normalizedEmail = this.normalizeEmail(input.email);
     const existing = this.userRepo.findByEmail(normalizedEmail);
     if (existing) {
       return this.toPublicUser(existing);
     }
 
+    const admin = await this.createUserWithRole(input, normalizedEmail, 'admin');
+    return this.toPublicUser(admin);
+  }
+
+  private normalizeEmail(email: string): string {
+    return email.trim().toLowerCase();
+  }
+
+  private async createUserWithRole(
+    input: RegisterInput,
+    normalizedEmail: string,
+    role: 'user' | 'admin'
+  ): Promise<UserRecord> {
     const passwordHash = await bcrypt.hash(input.password, SALT_ROUNDS);
-    const admin = this.userRepo.create({
+    return this.userRepo.create({
       name: input.name.trim(),
       email: normalizedEmail,
       passwordHash,
-      role: 'admin'
+      role
     });
-
-    return this.toPublicUser(admin);
   }
 
   private buildAuthResult(user: UserRecord): AuthResult {
