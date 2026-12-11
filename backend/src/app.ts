@@ -6,12 +6,16 @@ import { createAuthMiddleware } from './middleware/authMiddleware.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { UserRepository } from './repositories/UserRepository.js';
 import { EventRepository } from './repositories/EventRepository.js';
+import { BookingRepository } from './repositories/BookingRepository.js';
 import { AuthService } from './services/AuthService.js';
 import { EventService } from './services/EventService.js';
+import { BookingService } from './services/BookingService.js';
 import { AuthController } from './controllers/AuthController.js';
 import { EventController } from './controllers/EventController.js';
+import { BookingController } from './controllers/BookingController.js';
 import { createAuthRouter } from './routes/authRoutes.js';
 import { createEventRouter } from './routes/eventRoutes.js';
+import { createBookingRouter } from './routes/bookingRoutes.js';
 
 export interface AppOptions {
   jwtSecret?: string;
@@ -38,6 +42,10 @@ export function createApp(db: DatabaseSync, options: AppOptions = {}): Applicati
   const eventService = new EventService(eventRepo);
   const eventController = new EventController(eventService);
 
+  const bookingRepo = new BookingRepository(db);
+  const bookingService = new BookingService(db, eventRepo, bookingRepo);
+  const bookingController = new BookingController(bookingService);
+
   app.use(
     cors({
       origin: process.env.CLIENT_ORIGIN ?? 'http://localhost:5173',
@@ -56,7 +64,8 @@ export function createApp(db: DatabaseSync, options: AppOptions = {}): Applicati
   });
 
   app.use('/api/auth', createAuthRouter(authController));
-  app.use('/api/events', createEventRouter(eventController, authenticate));
+  app.use('/api/events', createEventRouter(eventController, bookingController, authenticate));
+  app.use('/api/bookings', createBookingRouter(bookingController, authenticate));
 
   app.use((req: Request, _res: Response, next) => {
     next(new NotFoundError(`Route ${req.method} ${req.originalUrl} not found`));

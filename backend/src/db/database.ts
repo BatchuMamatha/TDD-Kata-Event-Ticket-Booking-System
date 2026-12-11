@@ -27,3 +27,23 @@ export function createDatabase(dbPath: string): DatabaseSync {
 export function closeDatabase(db: DatabaseSync): void {
   db.close();
 }
+
+/**
+ * Runs a callback inside an immediate SQLite write transaction, rolling back
+ * automatically on any error so multi-step updates stay atomic.
+ */
+export function withTransaction<T>(db: DatabaseSync, fn: () => T): T {
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const result = fn();
+    db.exec('COMMIT');
+    return result;
+  } catch (err) {
+    try {
+      db.exec('ROLLBACK');
+    } catch {
+      // Ignore rollback errors if transaction was already closed
+    }
+    throw err;
+  }
+}

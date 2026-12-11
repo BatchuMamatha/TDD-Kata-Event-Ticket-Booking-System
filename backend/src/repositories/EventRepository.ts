@@ -176,6 +176,36 @@ export class EventRepository {
     return Number(result.changes) > 0;
   }
 
+  deductSeatsIfAvailable(eventId: number, tickets: number): boolean {
+    const result = this.db
+      .prepare(
+        `UPDATE events
+         SET seats_available = seats_available - ?,
+             updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+         WHERE id = ? AND seats_available >= ?`
+      )
+      .run(tickets, eventId, tickets);
+
+    return Number(result.changes) > 0;
+  }
+
+  addSeats(eventId: number, seats: number): EventRecord | null {
+    const result = this.db
+      .prepare(
+        `UPDATE events
+         SET seats_available = seats_available + ?,
+             updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+         WHERE id = ?`
+      )
+      .run(seats, eventId);
+
+    if (Number(result.changes) === 0) {
+      return null;
+    }
+
+    return this.findById(eventId);
+  }
+
   private toLikePattern(raw: string): string {
     const escaped = raw.trim().toLowerCase().replace(/[\\%_]/g, '\\$&');
     return `%${escaped}%`;
