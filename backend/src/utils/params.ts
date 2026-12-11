@@ -33,3 +33,25 @@ export function normalizeSearchDateBound(value: string, isEndBound: boolean): st
   }
   return normalizeIsoDateTime(trimmed, isEndBound ? 'endDate' : 'startDate');
 }
+
+export function parseOptionalNonNegativeNumber(
+  raw: unknown,
+  fieldName: string
+): number | undefined {
+  if (raw === undefined || raw === '') {
+    return undefined;
+  }
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < 0) {
+    throw new BadRequestError(`${fieldName} must be a non-negative number`);
+  }
+  return value;
+}
+
+export function parseOptionalString(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') {
+    return undefined;
+  }
+  const trimmed = raw.trim();
+  return trimmed.length > 0 ? trimmed : undefined;
+}

@@ -1,31 +1,15 @@
 import type { Request, Response } from 'express';
-import { BadRequestError } from '../errors/AppError.js';
 import type { EventService } from '../services/EventService.js';
 import type {
   CreateEventInput,
   EventSearchFilters,
   UpdateEventInput
 } from '../types/event.js';
-import { parsePositiveIntId } from '../utils/params.js';
-
-function parseOptionalNumber(raw: unknown, fieldName: string): number | undefined {
-  if (raw === undefined || raw === '') {
-    return undefined;
-  }
-  const value = Number(raw);
-  if (!Number.isFinite(value) || value < 0) {
-    throw new BadRequestError(`${fieldName} must be a non-negative number`);
-  }
-  return value;
-}
-
-function parseOptionalString(raw: unknown): string | undefined {
-  if (typeof raw !== 'string') {
-    return undefined;
-  }
-  const trimmed = raw.trim();
-  return trimmed.length > 0 ? trimmed : undefined;
-}
+import {
+  parseOptionalNonNegativeNumber,
+  parseOptionalString,
+  parsePositiveIntId
+} from '../utils/params.js';
 
 /**
  * HTTP controller for event catalog CRUD and search endpoints.
@@ -51,8 +35,8 @@ export class EventController {
       category: parseOptionalString(req.query.category),
       startDate: parseOptionalString(req.query.startDate),
       endDate: parseOptionalString(req.query.endDate),
-      minPrice: parseOptionalNumber(req.query.minPrice, 'minPrice'),
-      maxPrice: parseOptionalNumber(req.query.maxPrice, 'maxPrice'),
+      minPrice: parseOptionalNonNegativeNumber(req.query.minPrice, 'minPrice'),
+      maxPrice: parseOptionalNonNegativeNumber(req.query.maxPrice, 'maxPrice'),
       includePast: req.query.includePast === 'true'
     };
 

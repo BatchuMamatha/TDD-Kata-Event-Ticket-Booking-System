@@ -68,13 +68,13 @@ export class EventRepository {
     }
 
     if (filters.name) {
-      conditions.push('LOWER(name) LIKE ?');
-      params.push(`%${filters.name.trim().toLowerCase()}%`);
+      conditions.push("LOWER(name) LIKE ? ESCAPE '\\'");
+      params.push(this.toLikePattern(filters.name));
     }
 
     if (filters.venue) {
-      conditions.push('LOWER(venue) LIKE ?');
-      params.push(`%${filters.venue.trim().toLowerCase()}%`);
+      conditions.push("LOWER(venue) LIKE ? ESCAPE '\\'");
+      params.push(this.toLikePattern(filters.venue));
     }
 
     if (filters.category) {
@@ -174,6 +174,11 @@ export class EventRepository {
   delete(id: number): boolean {
     const result = this.db.prepare('DELETE FROM events WHERE id = ?').run(id);
     return Number(result.changes) > 0;
+  }
+
+  private toLikePattern(raw: string): string {
+    const escaped = raw.trim().toLowerCase().replace(/[\\%_]/g, '\\$&');
+    return `%${escaped}%`;
   }
 
   private mapRow(row: RawEventRow): EventRecord {

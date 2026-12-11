@@ -15,10 +15,7 @@ export class EventService {
   constructor(private readonly eventRepo: EventRepository) {}
 
   createEvent(input: CreateEventInput): EventRecord {
-    const existing = this.eventRepo.findByEventCode(input.eventCode);
-    if (existing) {
-      throw new ConflictError(`Event code "${input.eventCode.trim()}" already exists`);
-    }
+    this.assertUniqueEventCode(input.eventCode);
 
     return this.eventRepo.create({
       ...input,
@@ -74,10 +71,7 @@ export class EventService {
     }
 
     if (input.eventCode !== undefined) {
-      const owner = this.eventRepo.findByEventCode(input.eventCode);
-      if (owner && owner.id !== id) {
-        throw new ConflictError(`Event code "${input.eventCode.trim()}" already exists`);
-      }
+      this.assertUniqueEventCode(input.eventCode, id);
     }
 
     const normalizedInput: UpdateEventInput = {
@@ -96,6 +90,13 @@ export class EventService {
     const deleted = this.eventRepo.delete(id);
     if (!deleted) {
       throw new NotFoundError(`Event with ID ${id} not found`);
+    }
+  }
+
+  private assertUniqueEventCode(eventCode: string, excludeEventId?: number): void {
+    const owner = this.eventRepo.findByEventCode(eventCode);
+    if (owner && owner.id !== excludeEventId) {
+      throw new ConflictError(`Event code "${eventCode.trim()}" already exists`);
     }
   }
 }
