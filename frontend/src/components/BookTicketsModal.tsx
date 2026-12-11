@@ -2,6 +2,7 @@ import { Minus, Plus, X } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import type { EventItem } from '../types';
 import { formatCurrency, formatDateTime } from '../utils/format';
+import { ErrorBanner } from './ErrorBanner';
 
 interface BookTicketsModalProps {
   event: EventItem;
@@ -104,11 +105,7 @@ export function BookTicketsModal({ event, onConfirm, onClose }: BookTicketsModal
             <span className="text-2xl font-bold text-indigo-700">{formatCurrency(total)}</span>
           </div>
 
-          {error && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-              {error}
-            </div>
-          )}
+          <ErrorBanner message={error} />
 
           <div className="flex items-center justify-end gap-3">
             <button

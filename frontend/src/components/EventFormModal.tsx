@@ -2,6 +2,7 @@ import { X } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import type { EventItem, EventPayload } from '../types';
 import { toDatetimeLocalValue } from '../utils/format';
+import { ErrorBanner } from './ErrorBanner';
 
 interface EventFormModalProps {
   initialEvent?: EventItem | null;
@@ -182,11 +183,7 @@ export function EventFormModal({ initialEvent, onSubmit, onClose }: EventFormMod
             </div>
           </div>
 
-          {error && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-              {error}
-            </div>
-          )}
+          <ErrorBanner message={error} />
 
           <div className="flex items-center justify-end gap-3 pt-2">
             <button

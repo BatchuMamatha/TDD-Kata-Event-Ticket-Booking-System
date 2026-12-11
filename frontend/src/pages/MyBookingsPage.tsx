@@ -1,5 +1,6 @@
 import { Calendar, MapPin, QrCode, Ticket, XCircle } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { ErrorBanner } from '../components/ErrorBanner';
 import { TicketPassModal } from '../components/TicketPassModal';
 import { cancelBooking, getMyBookings } from '../services/api';
 import type { BookingWithEvent } from '../types';
@@ -60,11 +61,7 @@ export function MyBookingsPage() {
         </div>
       </div>
 
-      {error && (
-        <div className="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
+      <ErrorBanner message={error} className="mb-6" />
 
       {loading ? (
         <div className="space-y-4">

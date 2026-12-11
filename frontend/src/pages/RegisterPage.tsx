@@ -1,6 +1,7 @@
 import { Ticket } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ErrorBanner } from '../components/ErrorBanner';
 import { useAuth } from '../context/AuthContext';
 
 export function RegisterPage() {
@@ -98,11 +99,7 @@ export function RegisterPage() {
             />
           </div>
 
-          {error && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-              {error}
-            </div>
-          )}
+          <ErrorBanner message={error} />
 
           <button
             type="submit"

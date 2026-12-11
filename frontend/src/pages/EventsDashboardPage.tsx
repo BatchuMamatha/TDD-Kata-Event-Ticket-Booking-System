@@ -1,6 +1,7 @@
 import { CheckCircle2, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { BookTicketsModal } from '../components/BookTicketsModal';
+import { ErrorBanner } from '../components/ErrorBanner';
 import { EventCard } from '../components/EventCard';
 import { bookTickets, getEvents, searchEvents } from '../services/api';
 import type { EventItem, SearchFilters } from '../types';
@@ -224,11 +225,7 @@ export function EventsDashboardPage() {
         </form>
       </section>
 
-      {error && (
-        <div className="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
+      <ErrorBanner message={error} className="mb-6" />
 
       {loading ? (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

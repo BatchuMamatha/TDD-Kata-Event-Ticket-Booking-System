@@ -1,6 +1,7 @@
 import { Pencil, Plus, PlusCircle, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { AddSeatsModal } from '../components/AddSeatsModal';
+import { ErrorBanner } from '../components/ErrorBanner';
 import { EventFormModal } from '../components/EventFormModal';
 import {
   addSeats,
@@ -115,11 +116,7 @@ export function AdminDashboardPage() {
         </div>
       </section>
 
-      {error && (
-        <div className="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          {error}
-        </div>
-      )}
+      <ErrorBanner message={error} className="mb-6" />
 
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
         <div className="overflow-x-auto">
