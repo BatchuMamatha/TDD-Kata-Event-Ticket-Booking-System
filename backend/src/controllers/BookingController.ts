@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { UnauthorizedError } from '../errors/AppError.js';
+import { requireAuthenticatedUser } from '../middleware/authMiddleware.js';
 import type { BookingService } from '../services/BookingService.js';
 import type { AddSeatsInput, BookTicketsInput } from '../types/booking.js';
 import { parsePositiveIntId } from '../utils/params.js';
@@ -11,12 +11,10 @@ export class BookingController {
   constructor(private readonly bookingService: BookingService) {}
 
   book = async (req: Request, res: Response): Promise<void> => {
-    if (!req.user) {
-      throw new UnauthorizedError('Authentication required');
-    }
+    const user = requireAuthenticatedUser(req);
     const eventId = parsePositiveIntId(req.params.id, 'event ID');
     const { tickets } = req.body as BookTicketsInput;
-    const booking = this.bookingService.bookTickets(req.user.id, eventId, tickets);
+    const booking = this.bookingService.bookTickets(user.id, eventId, tickets);
     res.status(201).json(booking);
   };
 
@@ -28,19 +26,15 @@ export class BookingController {
   };
 
   myBookings = async (req: Request, res: Response): Promise<void> => {
-    if (!req.user) {
-      throw new UnauthorizedError('Authentication required');
-    }
-    const bookings = this.bookingService.getUserBookings(req.user.id);
+    const user = requireAuthenticatedUser(req);
+    const bookings = this.bookingService.getUserBookings(user.id);
     res.status(200).json(bookings);
   };
 
   cancel = async (req: Request, res: Response): Promise<void> => {
-    if (!req.user) {
-      throw new UnauthorizedError('Authentication required');
-    }
+    const user = requireAuthenticatedUser(req);
     const bookingId = parsePositiveIntId(req.params.id, 'booking ID');
-    const cancelled = this.bookingService.cancelBooking(req.user.id, bookingId);
+    const cancelled = this.bookingService.cancelBooking(user.id, bookingId);
     res.status(200).json(cancelled);
   };
 }

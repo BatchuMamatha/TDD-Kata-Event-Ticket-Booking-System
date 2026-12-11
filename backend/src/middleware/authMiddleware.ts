@@ -1,12 +1,22 @@
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { ForbiddenError, UnauthorizedError } from '../errors/AppError.js';
-import type { UserRole } from '../types/auth.js';
+import type { AuthUser, UserRole } from '../types/auth.js';
 
 interface DecodedTokenPayload {
   sub?: number | string;
   email?: string;
   role?: UserRole;
+}
+
+/**
+ * Returns the authenticated user from req.user or throws UnauthorizedError.
+ */
+export function requireAuthenticatedUser(req: Request): AuthUser {
+  if (!req.user) {
+    throw new UnauthorizedError('Authentication required');
+  }
+  return req.user;
 }
 
 /**
