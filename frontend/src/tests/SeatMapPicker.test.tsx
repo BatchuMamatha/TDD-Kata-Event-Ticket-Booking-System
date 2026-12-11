@@ -23,13 +23,16 @@ describe('SeatMapPicker', () => {
     const onToast = vi.fn();
     const user = userEvent.setup();
 
-    render(
+    const { container } = render(
       <SeatMapPicker
         event={upcomingEvent}
         onConfirmBooking={onConfirmBooking}
         onToast={onToast}
       />
     );
+
+    expect(screen.getByText(/Held by another guest/i)).toBeInTheDocument();
+    expect(container.querySelectorAll('.seat.held').length).toBeGreaterThan(0);
 
     const lockBtn = screen.getByRole('button', { name: /lock seats/i });
     expect(lockBtn).toBeDisabled();

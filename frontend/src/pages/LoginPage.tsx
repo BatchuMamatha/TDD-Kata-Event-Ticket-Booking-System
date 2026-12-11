@@ -65,7 +65,7 @@ export function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border-2 border-[var(--line)] bg-white px-3.5 py-2.5 text-sm focus:border-[var(--ink)] focus:outline-none"
+              className="w-full rounded-xl border-2 border-[var(--line)] bg-[var(--paper)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
             />
           </div>
 
@@ -83,7 +83,7 @@ export function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-xl border-2 border-[var(--line)] bg-white px-3.5 py-2.5 text-sm focus:border-[var(--ink)] focus:outline-none"
+              className="w-full rounded-xl border-2 border-[var(--line)] bg-[var(--paper)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
             />
           </div>
 
@@ -102,7 +102,7 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => fillDemo('alex@eventcraft.dev', 'User123!')}
-              className="rounded-xl border-2 border-[var(--ink)] bg-white px-2.5 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-[var(--sun)]"
+              className="rounded-xl border-2 border-[var(--ink)] bg-[var(--card)] px-2.5 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-[var(--sun)] hover:text-[#1b1464]"
             >
               Demo User
             </button>

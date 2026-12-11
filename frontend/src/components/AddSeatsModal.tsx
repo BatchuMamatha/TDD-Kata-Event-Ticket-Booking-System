@@ -66,7 +66,7 @@ export function AddSeatsModal({ event, onConfirm, onClose }: AddSeatsModalProps)
               step="1"
               value={seats}
               onChange={(e) => setSeats(e.target.value)}
-              className="w-full rounded-xl border-2 border-[var(--line)] bg-white px-3 py-2 text-sm focus:border-[var(--ink)] focus:outline-none"
+              className="w-full rounded-xl border-2 border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
             />
           </div>
 

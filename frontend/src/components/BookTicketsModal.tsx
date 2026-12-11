@@ -45,7 +45,7 @@ export function BookTicketsModal({ event, onConfirm, onClose }: BookTicketsModal
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <span className="rounded-md bg-[var(--sun)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--ink)]">
+            <span className="rounded-md bg-[var(--sun)] px-2 py-0.5 font-mono text-xs font-bold text-[#1b1464]">
               {event.eventCode}
             </span>
             <h2 id="book-modal-title" className="mt-2 text-2xl font-extrabold text-[var(--ink)]">
@@ -78,7 +78,7 @@ export function BookTicketsModal({ event, onConfirm, onClose }: BookTicketsModal
                   aria-label="Decrease tickets"
                   disabled={tickets <= 1 || submitting}
                   onClick={() => adjustTickets(-1)}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[var(--ink)] bg-white text-[var(--ink)] hover:bg-[var(--sun)] disabled:opacity-40"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[var(--ink)] bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--sun)] hover:text-[#1b1464] disabled:opacity-40"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -90,7 +90,7 @@ export function BookTicketsModal({ event, onConfirm, onClose }: BookTicketsModal
                   aria-label="Increase tickets"
                   disabled={tickets >= event.seatsAvailable || submitting}
                   onClick={() => adjustTickets(1)}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[var(--ink)] bg-white text-[var(--ink)] hover:bg-[var(--sun)] disabled:opacity-40"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[var(--ink)] bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--sun)] hover:text-[#1b1464] disabled:opacity-40"
                 >
                   <Plus className="h-4 w-4" />
                 </button>

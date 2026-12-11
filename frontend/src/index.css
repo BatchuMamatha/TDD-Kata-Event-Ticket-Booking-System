@@ -1,12 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f4efff;
-  --card: #ffffff;
-  --ink: #1b1464;
+  --paper: #15103a;
+  --card: #1f1850;
+  --ink: #f1edff;
   --pink: #ff4f81;
   --sun: #ffc93c;
   --mint: #2bb98e;
+  --muted: #a9a2dc;
+  --line: #3a3080;
+  --sold: #4a4380;
+}
+
+:root[data-theme="light"] {
+  --paper: #f4efff;
+  --card: #ffffff;
+  --ink: #1b1464;
   --muted: #6b66a0;
   --line: #d8d0f2;
   --sold: #c9c4dd;
@@ -51,7 +60,7 @@ h1, h2, h3, .font-display {
 }
 
 .riso-btn:hover:not(:disabled) {
-  filter: brightness(1.03);
+  filter: brightness(1.06);
 }
 
 .riso-btn:active:not(:disabled) {
@@ -67,7 +76,7 @@ h1, h2, h3, .font-display {
 
 .riso-btn-alt {
   border: 2px solid var(--ink);
-  background: var(--card);
+  background: transparent;
   color: var(--ink);
   border-radius: 14px;
   font-weight: 600;
@@ -75,7 +84,7 @@ h1, h2, h3, .font-display {
 }
 
 .riso-btn-alt:hover:not(:disabled) {
-  background: var(--paper);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .riso-nav-pill {
@@ -152,12 +161,16 @@ h1, h2, h3, .font-display {
   transform: scale(1.22);
 }
 
+.seat.held {
+  cursor: not-allowed;
+}
+
 .seat.held circle {
   fill: var(--sun);
   stroke: var(--ink);
   stroke-dasharray: 3 2;
   stroke-width: 2;
-  animation: seat-pulse 1.2s infinite;
+  animation: seat-pulse 1.2s ease-in-out infinite;
 }
 
 .seat.sold {
@@ -185,8 +198,11 @@ h1, h2, h3, .font-display {
 }
 
 @keyframes seat-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
   50% {
-    opacity: 0.45;
+    opacity: 0.38;
   }
 }
 
@@ -195,8 +211,8 @@ h1, h2, h3, .font-display {
   display: grid;
   grid-template-columns: 1fr 140px;
   background: var(--sun);
-  color: var(--ink);
-  border: 2px solid var(--ink);
+  color: #1b1464;
+  border: 2px solid #1b1464;
   border-radius: 20px;
   position: relative;
 }
@@ -210,7 +226,7 @@ h1, h2, h3, .font-display {
   height: 20px;
   border-radius: 50%;
   background: var(--paper);
-  border: 2px solid var(--ink);
+  border: 2px solid #1b1464;
 }
 
 .riso-pass::before {
@@ -222,7 +238,7 @@ h1, h2, h3, .font-display {
 }
 
 .riso-pass-stub {
-  border-left: 3px dashed var(--ink);
+  border-left: 3px dashed #1b1464;
   background: #ffffff;
   border-radius: 0 18px 18px 0;
 }
@@ -237,7 +253,7 @@ h1, h2, h3, .font-display {
   }
   .riso-pass-stub {
     border-left: 0;
-    border-top: 3px dashed var(--ink);
+    border-top: 3px dashed #1b1464;
     border-radius: 0 0 18px 18px;
   }
 }

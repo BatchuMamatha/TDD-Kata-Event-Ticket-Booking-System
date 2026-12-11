@@ -66,7 +66,7 @@ export function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Alex Craft"
-              className="w-full rounded-xl border-2 border-[var(--line)] bg-white px-3.5 py-2.5 text-sm focus:border-[var(--ink)] focus:outline-none"
+              className="w-full rounded-xl border-2 border-[var(--line)] bg-[var(--paper)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
             />
           </div>
 
@@ -84,7 +84,7 @@ export function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="alex@example.com"
-              className="w-full rounded-xl border-2 border-[var(--line)] bg-white px-3.5 py-2.5 text-sm focus:border-[var(--ink)] focus:outline-none"
+              className="w-full rounded-xl border-2 border-[var(--line)] bg-[var(--paper)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
             />
           </div>
 
@@ -103,7 +103,7 @@ export function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 6 characters"
-              className="w-full rounded-xl border-2 border-[var(--line)] bg-white px-3.5 py-2.5 text-sm focus:border-[var(--ink)] focus:outline-none"
+              className="w-full rounded-xl border-2 border-[var(--line)] bg-[var(--paper)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
             />
           </div>
 

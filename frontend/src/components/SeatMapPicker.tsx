@@ -53,9 +53,20 @@ function buildSeatsForEvent(event: EventItem): SeatNode[] {
   }
 
   const started = isEventStarted(event.dateTime);
-  const targetAvailable = started ? 0 : Math.min(nodes.length, Math.max(0, event.seatsAvailable));
+  const soldOut = event.seatsAvailable <= 0;
+  if (started || soldOut) {
+    return nodes.map((node) => ({ ...node, status: 'sold' }));
+  }
 
-  // Deterministic seeded shuffle of indices so available seats match real seatsAvailable
+  const targetAvailable = Math.min(nodes.length, Math.max(0, event.seatsAvailable));
+  // Ensure realistic visual 'held' seats by other guests alongside available & sold seats
+  const heldCount =
+    targetAvailable >= nodes.length - 8
+      ? Math.min(12, Math.max(0, nodes.length - Math.min(targetAvailable, nodes.length - 12)))
+      : Math.min(20, Math.max(8, Math.round((nodes.length - targetAvailable) * 0.25)));
+
+  const availCount = Math.min(targetAvailable, nodes.length - heldCount);
+
   let seed = (event.id * 97 + 13) % 2147483647;
   const nextRand = () => {
     seed = (seed * 16807) % 2147483647;
@@ -68,16 +79,17 @@ function buildSeatsForEvent(event: EventItem): SeatNode[] {
     [order[i], order[j]] = [order[j], order[i]];
   }
 
-  const availableIndices = new Set(order.slice(0, targetAvailable));
+  const availableIndices = new Set(order.slice(0, availCount));
+  const heldIndices = new Set(order.slice(availCount, availCount + heldCount));
 
   return nodes.map((node, idx) => ({
     ...node,
-    status: availableIndices.has(idx) ? 'avail' : 'sold'
+    status: availableIndices.has(idx) ? 'avail' : heldIndices.has(idx) ? 'held' : 'sold'
   }));
 }
 
 export function SeatMapPicker({ event, onConfirmBooking, onToast }: SeatMapPickerProps) {
-  const seats = useMemo(() => buildSeatsForEvent(event), [event]);
+  const [seats, setSeats] = useState<SeatNode[]>(() => buildSeatsForEvent(event));
   const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
   const [needCount, setNeedCount] = useState(2);
   const [locked, setLocked] = useState(false);
@@ -86,17 +98,65 @@ export function SeatMapPicker({ event, onConfirmBooking, onToast }: SeatMapPicke
   const [spotlightSection, setSpotlightSection] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<{ text: string; left: number; top: number } | null>(null);
   const mapRef = useRef<HTMLDivElement | null>(null);
+  const selectedKeysRef = useRef<string[]>(selectedKeys);
+  selectedKeysRef.current = selectedKeys;
+  const lockedRef = useRef(locked);
+  lockedRef.current = locked;
 
   const started = isEventStarted(event.dateTime);
   const soldOut = event.seatsAvailable <= 0;
   const eventUnavailable = started || soldOut;
 
-  // Reset selection & hold timer when switching events or inventory updates
+  // Rebuild seat layout & reset hold timer when event or real seatsAvailable changes
   useEffect(() => {
+    setSeats(buildSeatsForEvent(event));
     setSelectedKeys([]);
     setLocked(false);
     setSecondsLeft(HOLD_DURATION_SEC);
-  }, [event.id, event.seatsAvailable]);
+  }, [event.id, event.seatsAvailable, event.dateTime]);
+
+  // Live other-guest seat holds animation (blinking yellow held seats)
+  useEffect(() => {
+    if (eventUnavailable) {
+      return;
+    }
+
+    const guestTicker = window.setInterval(() => {
+      setSeats((prev) => {
+        const mineSet = new Set(selectedKeysRef.current);
+        const avail = prev.filter((s) => s.status === 'avail' && !mineSet.has(s.key));
+        const held = prev.filter((s) => s.status === 'held');
+        if (avail.length === 0 && held.length === 0) {
+          return prev;
+        }
+
+        const next = prev.map((s) => ({ ...s }));
+        const byKey = new Map(next.map((s) => [s.key, s]));
+
+        // Release or finalize one held seat into avail or sold (keeping total avail steady)
+        if (held.length > 0 && Math.random() < 0.65) {
+          const targetHeld = held[Math.floor(Math.random() * held.length)];
+          const node = byKey.get(targetHeld.key);
+          if (node) {
+            node.status = Math.random() < 0.45 ? 'avail' : 'sold';
+          }
+        }
+
+        // Hold one random open seat by another guest
+        if (avail.length > 0) {
+          const targetAvail = avail[Math.floor(Math.random() * avail.length)];
+          const node = byKey.get(targetAvail.key);
+          if (node) {
+            node.status = 'held';
+          }
+        }
+
+        return next;
+      });
+    }, 3500);
+
+    return () => window.clearInterval(guestTicker);
+  }, [event.id, eventUnavailable]);
 
   // 5-minute countdown ring while seats are locked
   useEffect(() => {
@@ -135,8 +195,12 @@ export function SeatMapPicker({ event, onConfirmBooking, onToast }: SeatMapPicke
       onToast('Release or confirm your currently locked seats first.');
       return;
     }
-    if (seat.status !== 'avail') {
-      onToast(`Seat ${seat.key} is already sold. Pick another open seat.`);
+    if (seat.status === 'held' || seat.status === 'sold') {
+      onToast(
+        `Seat ${seat.key} is ${
+          seat.status === 'held' ? 'on hold by another guest' : 'already sold'
+        }. Pick another one.`
+      );
       return;
     }
     setSelectedKeys((prev) => {
@@ -275,7 +339,7 @@ export function SeatMapPicker({ event, onConfirmBooking, onToast }: SeatMapPicke
             </p>
             <h2 className="text-2xl font-extrabold text-[var(--ink)]">{event.name}</h2>
           </div>
-          <span className="rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] px-3 py-1 text-xs font-bold text-[var(--ink)]">
+          <span className="rounded-full border-2 border-[#1b1464] bg-[var(--sun)] px-3 py-1 text-xs font-bold text-[#1b1464]">
             {formatDateTime(event.dateTime)}
           </span>
         </div>
@@ -286,7 +350,7 @@ export function SeatMapPicker({ event, onConfirmBooking, onToast }: SeatMapPicke
           aria-label="Seat map, use arrow keys to move and Enter or Space to select"
           className="block h-auto w-full"
         >
-          <path d="M170 30 Q400 -10 630 30 L600 62 Q400 40 200 62Z" fill="#1b1464" />
+          <path d="M170 30 Q400 -10 630 30 L600 62 Q400 40 200 62Z" fill="var(--ink)" />
           <text
             x="400"
             y="48"
@@ -300,9 +364,16 @@ export function SeatMapPicker({ event, onConfirmBooking, onToast }: SeatMapPicke
             const isMine = selectedKeys.includes(seat.key);
             const visualClass = isMine ? 'mine' : seat.status;
             const dimmed = Boolean(spotlightSection && seat.section.name !== spotlightSection);
+            const statusText = isMine
+              ? 'selected'
+              : seat.status === 'avail'
+                ? 'available'
+                : seat.status === 'held'
+                  ? 'held by another guest'
+                  : 'sold';
             const label = `Row ${ROWS[seat.row]}, seat ${seat.index + 1}, ${seat.section.name}, ${formatCurrency(
               event.ticketPrice
-            )}, ${isMine ? 'selected' : seat.status === 'avail' ? 'available' : 'sold'}`;
+            )}, ${statusText}`;
 
             return (
               <g
@@ -331,7 +402,7 @@ export function SeatMapPicker({ event, onConfirmBooking, onToast }: SeatMapPicke
                 {visualClass === 'sold' && (
                   <path
                     d={`M${seat.x - 4} ${seat.y - 4}l8 8m0-8l-8 8`}
-                    stroke="#f4efff"
+                    stroke="var(--paper)"
                     strokeWidth="2"
                   />
                 )}
@@ -373,12 +444,16 @@ export function SeatMapPicker({ event, onConfirmBooking, onToast }: SeatMapPicke
 
         <div className="mt-3 flex flex-wrap gap-4 text-xs font-medium text-[var(--muted)]">
           <span className="inline-flex items-center gap-1.5">
-            <i className="inline-block h-3 w-3 rounded-full border-2 border-[var(--ink)] bg-white" />
+            <i className="inline-block h-3 w-3 rounded-full border-2 border-[var(--ink)] bg-[var(--card)]" />
             Available
           </span>
           <span className="inline-flex items-center gap-1.5">
             <i className="inline-block h-3 w-3 rounded-full border-2 border-[var(--ink)] bg-[var(--pink)]" />
             Yours
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <i className="inline-block h-3 w-3 animate-pulse rounded-full border-2 border-dashed border-[var(--ink)] bg-[var(--sun)]" />
+            Held by another guest
           </span>
           <span className="inline-flex items-center gap-1.5">
             <i className="inline-block h-3 w-3 rounded-full bg-[var(--sold)]" />
@@ -395,7 +470,7 @@ export function SeatMapPicker({ event, onConfirmBooking, onToast }: SeatMapPicke
 
         <div className="my-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
           <span>Need</span>
-          <div className="flex items-center rounded-xl border-2 border-[var(--line)] bg-[var(--card)]">
+          <div className="flex items-center rounded-xl border-2 border-[var(--line)] bg-[var(--paper)]">
             <button
               type="button"
               aria-label="Fewer seats"
@@ -455,7 +530,7 @@ export function SeatMapPicker({ event, onConfirmBooking, onToast }: SeatMapPicke
         {locked && (
           <div className="my-3 flex items-center gap-3 rounded-2xl bg-[var(--paper)] p-3">
             <svg className="h-14 w-14 shrink-0 -rotate-90" viewBox="0 0 64 64">
-              <circle cx="32" cy="32" r="27" fill="none" stroke="#d8d0f2" strokeWidth="7" />
+              <circle cx="32" cy="32" r="27" fill="none" stroke="var(--line)" strokeWidth="7" />
               <circle
                 cx="32"
                 cy="32"

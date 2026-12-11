@@ -112,7 +112,7 @@ export function AdminDashboardPage() {
           <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
             Available Seats
           </p>
-          <p className="font-display mt-2 text-4xl font-extrabold text-[#0b5e46]">{totalSeats}</p>
+          <p className="font-display mt-2 text-4xl font-extrabold text-[var(--mint)]">{totalSeats}</p>
         </div>
         <div className="riso-card bg-[var(--sun)]/40 p-5">
           <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
@@ -140,7 +140,7 @@ export function AdminDashboardPage() {
                 <th className="px-4 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--line)] bg-white">
+            <tbody className="divide-y divide-[var(--line)] bg-[var(--card)]">
               {loading ? (
                 <tr>
                   <td colSpan={7} className="px-4 py-8 text-center text-[var(--muted)]">
@@ -194,7 +194,7 @@ export function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => setFormModalEvent(event)}
-                          className="inline-flex items-center gap-1 rounded-xl border-2 border-[var(--ink)] bg-white px-2.5 py-1 text-xs font-bold text-[var(--ink)] hover:bg-[var(--sun)]"
+                          className="inline-flex items-center gap-1 rounded-xl border-2 border-[var(--ink)] bg-[var(--paper)] px-2.5 py-1 text-xs font-bold text-[var(--ink)] hover:bg-[var(--sun)] hover:text-[#1b1464]"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                           <span>Edit</span>
@@ -212,7 +212,7 @@ export function AdminDashboardPage() {
                             type="button"
                             aria-label={`Delete ${event.name}`}
                             onClick={() => setConfirmDeleteId(event.id)}
-                            className="inline-flex items-center rounded-xl border-2 border-[var(--ink)] bg-white p-1.5 text-[var(--pink)] hover:bg-[#ffe4ec]"
+                            className="inline-flex items-center rounded-xl border-2 border-[var(--ink)] bg-[var(--paper)] p-1.5 text-[var(--pink)] hover:bg-[#ffe4ec]"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>

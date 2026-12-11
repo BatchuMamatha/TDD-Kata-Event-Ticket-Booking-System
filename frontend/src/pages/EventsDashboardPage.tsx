@@ -125,7 +125,7 @@ export function EventsDashboardPage() {
       <section className="pt-2 pb-6">
         <h1 className="max-w-[13ch] text-[clamp(40px,7vw,84px)] font-extrabold tracking-[-2px] text-[var(--ink)]">
           Pick your seat.{' '}
-          <span className="inline-block -rotate-2 rounded-lg bg-[var(--sun)] px-2 text-[var(--ink)]">
+          <span className="inline-block -rotate-2 rounded-lg bg-[var(--sun)] px-2 text-[#1b1464]">
             Keep it
           </span>{' '}
           for 5 minutes.
@@ -171,7 +171,7 @@ export function EventsDashboardPage() {
                 value={filters.name ?? ''}
                 onChange={(e) => setFilters((f) => ({ ...f, name: e.target.value }))}
                 placeholder="Search event name..."
-                className="w-full rounded-xl border-2 border-[var(--line)] bg-white py-2 pr-3 pl-9 text-sm focus:border-[var(--ink)] focus:outline-none"
+                className="w-full rounded-xl border-2 border-[var(--line)] bg-[var(--paper)] py-2 pr-3 pl-9 text-sm text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
               />
             </div>
 
@@ -180,7 +180,7 @@ export function EventsDashboardPage() {
               value={filters.venue ?? ''}
               onChange={(e) => setFilters((f) => ({ ...f, venue: e.target.value }))}
               placeholder="Venue..."
-              className="w-full rounded-xl border-2 border-[var(--line)] bg-white px-3 py-2 text-sm focus:border-[var(--ink)] focus:outline-none"
+              className="w-full rounded-xl border-2 border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
             />
 
             <input
@@ -188,7 +188,7 @@ export function EventsDashboardPage() {
               aria-label="Start date"
               value={filters.startDate ?? ''}
               onChange={(e) => setFilters((f) => ({ ...f, startDate: e.target.value }))}
-              className="w-full rounded-xl border-2 border-[var(--line)] bg-white px-3 py-2 text-sm focus:border-[var(--ink)] focus:outline-none"
+              className="w-full rounded-xl border-2 border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
             />
 
             <input
@@ -197,7 +197,7 @@ export function EventsDashboardPage() {
               value={filters.maxPrice ?? ''}
               onChange={(e) => setFilters((f) => ({ ...f, maxPrice: e.target.value }))}
               placeholder="Max price ($)"
-              className="w-full rounded-xl border-2 border-[var(--line)] bg-white px-3 py-2 text-sm focus:border-[var(--ink)] focus:outline-none"
+              className="w-full rounded-xl border-2 border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
             />
 
             <div className="flex items-center gap-2">
