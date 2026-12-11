@@ -2,11 +2,16 @@ import express, { type Application, type Request, type Response } from 'express'
 import cors from 'cors';
 import type { DatabaseSync } from 'node:sqlite';
 import { NotFoundError } from './errors/AppError.js';
+import { createAuthMiddleware } from './middleware/authMiddleware.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { UserRepository } from './repositories/UserRepository.js';
+import { EventRepository } from './repositories/EventRepository.js';
 import { AuthService } from './services/AuthService.js';
+import { EventService } from './services/EventService.js';
 import { AuthController } from './controllers/AuthController.js';
+import { EventController } from './controllers/EventController.js';
 import { createAuthRouter } from './routes/authRoutes.js';
+import { createEventRouter } from './routes/eventRoutes.js';
 
 export interface AppOptions {
   jwtSecret?: string;
@@ -23,9 +28,15 @@ export function createApp(db: DatabaseSync, options: AppOptions = {}): Applicati
     options.jwtSecret ?? process.env.JWT_SECRET ?? 'dev-super-secret-change-in-production';
   const jwtExpiresIn = options.jwtExpiresIn ?? process.env.JWT_EXPIRES_IN ?? '24h';
 
+  const authenticate = createAuthMiddleware(jwtSecret);
+
   const userRepo = new UserRepository(db);
   const authService = new AuthService(userRepo, jwtSecret, jwtExpiresIn);
   const authController = new AuthController(authService);
+
+  const eventRepo = new EventRepository(db);
+  const eventService = new EventService(eventRepo);
+  const eventController = new EventController(eventService);
 
   app.use(
     cors({
@@ -45,6 +56,7 @@ export function createApp(db: DatabaseSync, options: AppOptions = {}): Applicati
   });
 
   app.use('/api/auth', createAuthRouter(authController));
+  app.use('/api/events', createEventRouter(eventController, authenticate));
 
   app.use((req: Request, _res: Response, next) => {
     next(new NotFoundError(`Route ${req.method} ${req.originalUrl} not found`));
