@@ -36,22 +36,22 @@ export function BookTicketsModal({ event, onConfirm, onClose }: BookTicketsModal
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1b1464]/55 p-4 backdrop-blur-xs">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="book-modal-title"
-        className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+        className="riso-card riso-shadow-pink w-full max-w-md p-6"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <span className="font-mono text-xs font-semibold text-indigo-600">
+            <span className="rounded-md bg-[var(--sun)] px-2 py-0.5 font-mono text-xs font-bold text-[var(--ink)]">
               {event.eventCode}
             </span>
-            <h2 id="book-modal-title" className="text-xl font-bold text-slate-900">
+            <h2 id="book-modal-title" className="mt-2 text-2xl font-extrabold text-[var(--ink)]">
               {event.name}
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[var(--muted)]">
               {event.venue} · {formatDateTime(event.dateTime)}
             </p>
           </div>
@@ -59,18 +59,18 @@ export function BookTicketsModal({ event, onConfirm, onClose }: BookTicketsModal
             type="button"
             aria-label="Close booking dialog"
             onClick={onClose}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-lg p-1 text-[var(--muted)] hover:bg-[var(--paper)] hover:text-[var(--ink)]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-5">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div className="rounded-2xl border-2 border-[var(--line)] bg-[var(--paper)] p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-semibold text-slate-800">Number of Tickets</p>
-                <p className="text-xs text-slate-500">{event.seatsAvailable} seats remaining</p>
+                <p className="text-sm font-bold text-[var(--ink)]">Number of Tickets</p>
+                <p className="text-xs text-[var(--muted)]">{event.seatsAvailable} seats remaining</p>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -78,11 +78,11 @@ export function BookTicketsModal({ event, onConfirm, onClose }: BookTicketsModal
                   aria-label="Decrease tickets"
                   disabled={tickets <= 1 || submitting}
                   onClick={() => adjustTickets(-1)}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[var(--ink)] bg-white text-[var(--ink)] hover:bg-[var(--sun)] disabled:opacity-40"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
-                <span className="w-10 text-center text-lg font-bold text-slate-900">
+                <span className="font-display w-10 text-center text-xl font-extrabold text-[var(--ink)]">
                   {tickets}
                 </span>
                 <button
@@ -90,7 +90,7 @@ export function BookTicketsModal({ event, onConfirm, onClose }: BookTicketsModal
                   aria-label="Increase tickets"
                   disabled={tickets >= event.seatsAvailable || submitting}
                   onClick={() => adjustTickets(1)}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[var(--ink)] bg-white text-[var(--ink)] hover:bg-[var(--sun)] disabled:opacity-40"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -98,11 +98,13 @@ export function BookTicketsModal({ event, onConfirm, onClose }: BookTicketsModal
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-t border-slate-100 pt-4">
-            <span className="text-sm font-medium text-slate-600">
+          <div className="flex items-center justify-between border-t-2 border-dashed border-[var(--line)] pt-4">
+            <span className="text-sm font-semibold text-[var(--muted)]">
               Total ({tickets} × {formatCurrency(event.ticketPrice)})
             </span>
-            <span className="text-2xl font-bold text-indigo-700">{formatCurrency(total)}</span>
+            <span className="font-display text-3xl font-extrabold text-[var(--ink)]">
+              {formatCurrency(total)}
+            </span>
           </div>
 
           <ErrorBanner message={error} />
@@ -112,15 +114,11 @@ export function BookTicketsModal({ event, onConfirm, onClose }: BookTicketsModal
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="riso-btn-alt px-4 py-2.5 text-sm"
             >
               Cancel
             </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60"
-            >
+            <button type="submit" disabled={submitting} className="riso-btn px-5 py-2.5 text-sm">
               {submitting ? 'Confirming...' : 'Confirm Booking'}
             </button>
           </div>

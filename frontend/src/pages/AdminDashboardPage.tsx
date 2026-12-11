@@ -70,58 +70,66 @@ export function AdminDashboardPage() {
   const soldOutCount = events.filter((e) => e.seatsAvailable === 0).length;
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+    <main className="mx-auto max-w-6xl px-5 pb-16">
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4 pt-2">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Admin Console</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Create events, update pricing or schedules, and restock ticket inventory.
+          <h1 className="text-4xl font-extrabold tracking-tight text-[var(--ink)] sm:text-5xl">
+            Admin console
+          </h1>
+          <p className="mt-2 text-sm text-[var(--muted)]">
+            Create events, update pricing or schedules, and restock live inventory.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => setFormModalEvent(null)}
-          className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
+          className="riso-btn inline-flex items-center gap-2 px-5 py-2.5 text-sm"
         >
           <Plus className="h-4 w-4" />
           <span>Add Event</span>
         </button>
       </div>
 
-      <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+      <section className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="riso-card p-5">
+          <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
             Total Events
           </p>
-          <p className="mt-2 text-3xl font-extrabold text-slate-900">{events.length}</p>
+          <p className="font-display mt-2 text-4xl font-extrabold text-[var(--ink)]">
+            {events.length}
+          </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+        <div className="riso-card p-5">
+          <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
             Upcoming Events
           </p>
-          <p className="mt-2 text-3xl font-extrabold text-indigo-600">{upcomingCount}</p>
+          <p className="font-display mt-2 text-4xl font-extrabold text-[var(--ink)]">
+            {upcomingCount}
+          </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+        <div className="riso-card bg-[var(--mint)]/20 p-5">
+          <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
             Available Seats
           </p>
-          <p className="mt-2 text-3xl font-extrabold text-emerald-600">{totalSeats}</p>
+          <p className="font-display mt-2 text-4xl font-extrabold text-[#0b5e46]">{totalSeats}</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+        <div className="riso-card bg-[var(--sun)]/40 p-5">
+          <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
             Sold-Out Events
           </p>
-          <p className="mt-2 text-3xl font-extrabold text-rose-600">{soldOutCount}</p>
+          <p className="font-display mt-2 text-4xl font-extrabold text-[var(--pink)]">
+            {soldOutCount}
+          </p>
         </div>
       </section>
 
       <ErrorBanner message={error} className="mb-6" />
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <div className="riso-card riso-shadow-ink overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <table className="min-w-full divide-y-2 divide-[var(--line)] text-left text-sm">
+            <thead className="bg-[var(--paper)] text-xs font-extrabold uppercase tracking-wide text-[var(--muted)]">
               <tr>
                 <th className="px-4 py-3.5">Code</th>
                 <th className="px-4 py-3.5">Event & Venue</th>
@@ -132,42 +140,42 @@ export function AdminDashboardPage() {
                 <th className="px-4 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[var(--line)] bg-white">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
+                  <td colSpan={7} className="px-4 py-8 text-center text-[var(--muted)]">
                     Loading events...
                   </td>
                 </tr>
               ) : events.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
-                    No events created yet. Click &ldquo;Add Event&rdquo; to create your first event.
+                  <td colSpan={7} className="px-4 py-8 text-center text-[var(--muted)]">
+                    No events created yet. Click &ldquo;Add Event&rdquo; to publish your first show.
                   </td>
                 </tr>
               ) : (
                 events.map((event) => (
-                  <tr key={event.id} className="hover:bg-slate-50/60">
-                    <td className="px-4 py-3.5 font-mono text-xs font-semibold text-slate-700">
+                  <tr key={event.id} className="hover:bg-[var(--paper)]/50">
+                    <td className="px-4 py-3.5 font-mono text-xs font-bold text-[var(--ink)]">
                       {event.eventCode}
                     </td>
                     <td className="px-4 py-3.5">
-                      <p className="font-semibold text-slate-900">{event.name}</p>
-                      <p className="text-xs text-slate-500">{event.venue}</p>
+                      <p className="font-bold text-[var(--ink)]">{event.name}</p>
+                      <p className="text-xs text-[var(--muted)]">{event.venue}</p>
                     </td>
-                    <td className="px-4 py-3.5 capitalize text-slate-700">{event.category}</td>
-                    <td className="px-4 py-3.5 text-xs text-slate-600">
+                    <td className="px-4 py-3.5 capitalize">{event.category}</td>
+                    <td className="px-4 py-3.5 text-xs text-[var(--muted)]">
                       {formatDateTime(event.dateTime)}
                     </td>
-                    <td className="px-4 py-3.5 font-semibold text-slate-900">
+                    <td className="px-4 py-3.5 font-bold text-[var(--ink)]">
                       {formatCurrency(event.ticketPrice)}
                     </td>
                     <td className="px-4 py-3.5">
                       <span
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        className={`rounded-full border border-[var(--ink)] px-2.5 py-0.5 text-xs font-extrabold ${
                           event.seatsAvailable === 0
-                            ? 'bg-rose-50 text-rose-700'
-                            : 'bg-emerald-50 text-emerald-700'
+                            ? 'bg-[var(--pink)] text-white'
+                            : 'bg-[var(--mint)]/30 text-[var(--ink)]'
                         }`}
                       >
                         {event.seatsAvailable}
@@ -178,7 +186,7 @@ export function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => setAddSeatsEvent(event)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+                          className="inline-flex items-center gap-1 rounded-xl border-2 border-[var(--ink)] bg-[var(--mint)] px-2.5 py-1 text-xs font-bold text-[#06281f]"
                         >
                           <PlusCircle className="h-3.5 w-3.5" />
                           <span>Seats</span>
@@ -186,7 +194,7 @@ export function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => setFormModalEvent(event)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                          className="inline-flex items-center gap-1 rounded-xl border-2 border-[var(--ink)] bg-white px-2.5 py-1 text-xs font-bold text-[var(--ink)] hover:bg-[var(--sun)]"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                           <span>Edit</span>
@@ -195,7 +203,7 @@ export function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={() => handleDelete(event.id)}
-                            className="rounded-lg bg-rose-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
+                            className="rounded-xl border-2 border-[var(--ink)] bg-[var(--pink)] px-2.5 py-1 text-xs font-bold text-white"
                           >
                             Confirm
                           </button>
@@ -204,7 +212,7 @@ export function AdminDashboardPage() {
                             type="button"
                             aria-label={`Delete ${event.name}`}
                             onClick={() => setConfirmDeleteId(event.id)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50"
+                            className="inline-flex items-center rounded-xl border-2 border-[var(--ink)] bg-white p-1.5 text-[var(--pink)] hover:bg-[#ffe4ec]"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>

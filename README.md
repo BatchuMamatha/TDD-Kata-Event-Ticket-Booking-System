@@ -48,10 +48,10 @@ Rather than building a naive `read -> check -> write` CRUD app that breaks under
 - **Clean Layered Backend (`routes → controllers → services → repositories → db`):**
   - Thin HTTP controllers, Zod request-body validation (`validateBody`), centralized `AppError` hierarchy (`BadRequestError`, `UnauthorizedError`, `ForbiddenError`, `NotFoundError`, `ConflictError`), and uniform JSON error responses via `errorHandler`.
   - File-backed SQLite (`node:sqlite` with `WAL` mode, `PRAGMA busy_timeout = 5000`, and `PRAGMA foreign_keys = ON`).
-- **Modern React + Tailwind SPA:**
-  - **Seat Pulse Indicators:** Automatic `Selling Fast` (`<= 10` seats), `Sold Out`, and `Started` badges with disabled booking buttons on sold-out or past events.
-  - **Live Booking Calculator:** Stepper modal showing real-time total cost (`tickets × ticketPrice`).
-  - **Digital Event Pass:** Scannable-style pass modal in *My Bookings* displaying `PASS-<id>-<eventCode>`, locked rate, and two-step cancellation confirmation.
+- **Modern Riso-Print Festival Poster React + Tailwind SPA:**
+  - **Interactive Curved Amphitheatre Seat Map (`SeatMapPicker`):** 152-seat curved SVG stage map (`Front Orchestra`, `Mezzanine`, `Balcony`) synchronized with each event's live `seatsAvailable` count, keyboard arrow navigation, hover tooltips, `"Find best seats"` contiguous-seat finder, and a **5-minute (`05:00`) countdown hold ring** before confirming.
+  - **Quick-Book Stepper & Urgency Indicators:** Event cards feature availability progress bars, `Selling Fast` / `Sold Out` / `Started` status, and a `Book Tickets` button (disabled when sold out or started).
+  - **Perforated Digital Passes (`My bookings`):** Sun-yellow tear-away ticket cards with deterministic SVG QR codes (`EC-<id>-<eventCode>`), `Copy ticket ID`, locked booking rate, and two-step pre-event cancellation.
   - **Admin Console:** KPI summary cards (Total Events, Upcoming Events, Available Seats, Sold-Out Events), inline `+ Seats` restocking modal, and full event CRUD table.
 
 ---
@@ -81,7 +81,7 @@ Rather than building a naive `read -> check -> write` CRUD app that breaks under
 │       └── integration/       # health, auth, events, bookings (incl. parallel concurrency test)
 ├── frontend/
 │   ├── src/
-│   │   ├── components/        # Navbar, EventCard, BookTicketsModal, TicketPassModal, EventFormModal, AddSeatsModal, ErrorBanner
+│   │   ├── components/        # Navbar, EventCard, SeatMapPicker, QrCodeSvg, BookTicketsModal, EventFormModal, AddSeatsModal, ErrorBanner
 │   │   ├── context/           # AuthContext (JWT + user session persistence)
 │   │   ├── pages/             # LoginPage, RegisterPage, EventsDashboardPage, MyBookingsPage, AdminDashboardPage
 │   │   ├── services/          # Typed fetch API client
@@ -204,7 +204,7 @@ npm --prefix frontend run build
     - `src/repositories/*`: **95.80%**
     - `src/db/database.ts`: **96.96%**
     - Overall (`All files`, including CLI-only `seed.ts`): **85.20% statements / 97.89% functions**
-- **Frontend (`vitest run`):** **4 test files passed — 6 / 6 tests passed** (`EventCard.test.tsx`, `BookTicketsModal.test.tsx`, `MyBookingsPage.test.tsx`, `LoginPage.test.tsx`), and `tsc -b && vite build` succeeded cleanly.
+- **Frontend (`vitest run`):** **5 test files passed — 7 / 7 tests passed** (`SeatMapPicker.test.tsx`, `EventCard.test.tsx`, `BookTicketsModal.test.tsx`, `MyBookingsPage.test.tsx`, `LoginPage.test.tsx`), and `tsc -b && vite build` succeeded cleanly.
 
 ---
 

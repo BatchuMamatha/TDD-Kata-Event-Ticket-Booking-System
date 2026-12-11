@@ -1,98 +1,86 @@
 import { Calendar, MapPin, Ticket } from 'lucide-react';
 import type { EventItem } from '../types';
-import {
-  CATEGORY_BADGE_STYLES,
-  formatCurrency,
-  formatDateTime,
-  isEventStarted
-} from '../utils/format';
+import { formatCurrency, formatDateTime, isEventStarted } from '../utils/format';
 
 interface EventCardProps {
   event: EventItem;
+  selected?: boolean;
+  onSelect?: (event: EventItem) => void;
   onBook: (event: EventItem) => void;
 }
 
-export function EventCard({ event, onBook }: EventCardProps) {
+export function EventCard({ event, selected = false, onSelect, onBook }: EventCardProps) {
   const started = isEventStarted(event.dateTime);
   const soldOut = event.seatsAvailable <= 0;
   const disabled = started || soldOut;
   const sellingFast = !disabled && event.seatsAvailable <= 10;
 
-  const categoryStyle =
-    CATEGORY_BADGE_STYLES[event.category.toLowerCase()] ??
-    'bg-slate-100 text-slate-700 border-slate-200';
+  const visualCapacity = Math.max(152, event.seatsAvailable);
+  const pct = soldOut || started ? 100 : Math.min(100, Math.max(6, Math.round((100 * event.seatsAvailable) / visualCapacity)));
+  const barClass = soldOut || started ? 'bg-[var(--pink)]' : sellingFast ? 'bg-[var(--sun)]' : 'bg-[var(--mint)]';
 
-  const statusBadge = started
-    ? { label: 'Started', style: 'bg-slate-100 text-slate-600 border-slate-200' }
+  const statusText = started
+    ? 'Started'
     : soldOut
-      ? { label: 'Sold Out', style: 'bg-rose-50 text-rose-700 border-rose-200' }
+      ? 'Sold Out'
       : sellingFast
-        ? {
-            label: `Selling Fast · ${event.seatsAvailable} left`,
-            style: 'bg-amber-50 text-amber-800 border-amber-200'
-          }
-        : {
-            label: `${event.seatsAvailable} seats available`,
-            style: 'bg-emerald-50 text-emerald-700 border-emerald-200'
-          };
+        ? `Selling Fast · ${event.seatsAvailable} left`
+        : `${event.seatsAvailable} seats left`;
 
   const buttonLabel = started ? 'Event Started' : soldOut ? 'Sold Out' : 'Book Tickets';
 
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <article
+      data-selected={selected}
+      onClick={() => onSelect?.(event)}
+      className={`riso-ev-card flex flex-col justify-between p-4 ${
+        onSelect ? 'cursor-pointer' : ''
+      }`}
+    >
       <div>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span
-            className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${categoryStyle}`}
-          >
-            {event.category}
-          </span>
-          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-medium text-slate-600">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
+          <span className="font-semibold capitalize">{event.category}</span>
+          <span className="rounded-md bg-[var(--paper)] px-2 py-0.5 font-mono font-semibold text-[var(--ink)]">
             {event.eventCode}
           </span>
         </div>
 
-        <h3 className="text-lg font-bold leading-snug text-slate-900">{event.name}</h3>
+        <h3 className="mt-1.5 text-xl font-extrabold text-[var(--ink)]">{event.name}</h3>
 
-        <div className="mt-3 space-y-2 text-sm text-slate-600">
-          <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 shrink-0 text-indigo-500" />
+        <div className="mt-2 space-y-1 text-xs text-[var(--muted)]">
+          <div className="flex items-center gap-1.5">
+            <Calendar className="h-3.5 w-3.5 shrink-0 text-[var(--pink)]" />
             <span>{formatDateTime(event.dateTime)}</span>
           </div>
-          <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 shrink-0 text-indigo-500" />
+          <div className="flex items-center gap-1.5">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--pink)]" />
             <span>{event.venue}</span>
           </div>
         </div>
-      </div>
 
-      <div className="mt-5 border-t border-slate-100 pt-4">
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-              Ticket Price
-            </p>
-            <p className="text-xl font-bold text-slate-900">{formatCurrency(event.ticketPrice)}</p>
-          </div>
-          <span className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${statusBadge.style}`}>
-            {statusBadge.label}
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--line)]">
+          <div className={`h-full transition-all duration-500 ${barClass}`} style={{ width: `${pct}%` }} />
+        </div>
+        <div className="mt-1 flex items-center justify-between text-xs">
+          <span className="font-semibold text-[var(--muted)]">{statusText}</span>
+          <span className="font-display text-base font-extrabold text-[var(--ink)]">
+            {formatCurrency(event.ticketPrice)}
           </span>
         </div>
-
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => onBook(event)}
-          className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
-            disabled
-              ? 'cursor-not-allowed bg-slate-100 text-slate-400'
-              : 'bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:scale-[0.99]'
-          }`}
-        >
-          <Ticket className="h-4 w-4" />
-          <span>{buttonLabel}</span>
-        </button>
       </div>
+
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={(e) => {
+          e.stopPropagation();
+          onBook(event);
+        }}
+        className="riso-btn mt-3 inline-flex w-full items-center justify-center gap-1.5 py-2 text-xs"
+      >
+        <Ticket className="h-3.5 w-3.5" />
+        <span>{buttonLabel}</span>
+      </button>
     </article>
   );
 }

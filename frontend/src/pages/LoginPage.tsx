@@ -1,4 +1,3 @@
-import { Ticket } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ErrorBanner } from '../components/ErrorBanner';
@@ -30,23 +29,32 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white p-8 shadow-2xl">
-        <div className="mb-6 flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-md">
-            <Ticket className="h-6 w-6" />
-          </span>
-          <div>
-            <h1 className="text-2xl font-bold text-slate-900">Welcome back</h1>
-            <p className="text-sm text-slate-500">Sign in to discover & book live events</p>
+    <div className="flex min-h-screen items-center justify-center bg-[var(--paper)] px-4 py-12">
+      <div className="riso-card riso-shadow-pink w-full max-w-md p-8">
+        <div className="mb-6">
+          <div className="font-display inline-flex items-center gap-2 text-2xl font-extrabold text-[var(--ink)]">
+            <span className="relative mr-3 inline-flex items-center" aria-hidden="true">
+              <span className="inline-block h-3.5 w-3.5 rounded-full bg-[var(--pink)]" />
+              <span className="-ml-1 inline-block h-3.5 w-3.5 rounded-full bg-[var(--sun)]" />
+            </span>
+            <span>EventCraft</span>
           </div>
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-[var(--ink)]">
+            Pick your{' '}
+            <span className="inline-block -rotate-2 rounded-lg bg-[var(--sun)] px-1.5 text-[var(--ink)]">
+              seat.
+            </span>
+          </h1>
+          <p className="mt-2 text-sm text-[var(--muted)]">
+            Sign in to explore live seats, hold tickets, and manage passes.
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label
               htmlFor="login-email"
-              className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600"
+              className="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--muted)]"
             >
               Email
             </label>
@@ -57,14 +65,14 @@ export function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-xl border-2 border-[var(--line)] bg-white px-3.5 py-2.5 text-sm focus:border-[var(--ink)] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="login-password"
-              className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600"
+              className="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--muted)]"
             >
               Password
             </label>
@@ -75,46 +83,42 @@ export function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-xl border-2 border-[var(--line)] bg-white px-3.5 py-2.5 text-sm focus:border-[var(--ink)] focus:outline-none"
             />
           </div>
 
           <ErrorBanner message={error} />
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-60"
-          >
+          <button type="submit" disabled={loading} className="riso-btn w-full py-3 text-sm">
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
 
-        <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="mt-6 rounded-2xl border-2 border-[var(--line)] bg-[var(--paper)] p-3.5">
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
             Seeded Demo Quick-Fill
           </p>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => fillDemo('alex@eventcraft.dev', 'User123!')}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+              className="rounded-xl border-2 border-[var(--ink)] bg-white px-2.5 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-[var(--sun)]"
             >
               Demo User
             </button>
             <button
               type="button"
               onClick={() => fillDemo('admin@eventcraft.dev', 'Admin123!')}
-              className="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+              className="rounded-xl border-2 border-[var(--ink)] bg-[var(--mint)] px-2.5 py-1.5 text-xs font-bold text-[#06281f] hover:brightness-105"
             >
               Demo Admin
             </button>
           </div>
         </div>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-6 text-center text-sm text-[var(--muted)]">
           New to EventCraft?{' '}
-          <Link to="/register" className="font-semibold text-indigo-600 hover:text-indigo-700">
+          <Link to="/register" className="font-bold text-[var(--pink)] hover:underline">
             Create an account
           </Link>
         </p>

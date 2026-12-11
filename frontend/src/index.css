@@ -1,1 +1,243 @@
 @import "tailwindcss";
+
+:root {
+  --paper: #f4efff;
+  --card: #ffffff;
+  --ink: #1b1464;
+  --pink: #ff4f81;
+  --sun: #ffc93c;
+  --mint: #2bb98e;
+  --muted: #6b66a0;
+  --line: #d8d0f2;
+  --sold: #c9c4dd;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Bricolage Grotesque', Georgia, sans-serif;
+  line-height: 1.05;
+}
+
+/* Riso-print tactile surfaces and buttons */
+.riso-card {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+}
+
+.riso-shadow-ink {
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.riso-shadow-pink {
+  box-shadow: 8px 8px 0 var(--pink);
+}
+
+.riso-btn {
+  border: 2px solid var(--ink);
+  background: var(--pink);
+  color: #ffffff;
+  border-radius: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.15s ease;
+}
+
+.riso-btn:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+
+.riso-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.riso-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.riso-btn-alt {
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 14px;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.riso-btn-alt:hover:not(:disabled) {
+  background: var(--paper);
+}
+
+.riso-nav-pill {
+  border: 2px solid var(--ink);
+  border-radius: 9999px;
+  padding: 6px 16px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.riso-nav-pill[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.riso-chip {
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 9999px;
+  padding: 5px 15px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.riso-chip[aria-pressed="true"] {
+  border-color: var(--pink);
+  background: var(--pink);
+  color: #ffffff;
+}
+
+.riso-ev-card {
+  border: 2px solid var(--line);
+  background: var(--card);
+  border-radius: 18px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.riso-ev-card:hover {
+  transform: translateY(-3px) rotate(-0.5deg);
+}
+
+.riso-ev-card[data-selected="true"] {
+  border-color: var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* Interactive seat map SVG */
+.seat {
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.seat circle {
+  transition: fill 0.2s ease, transform 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.seat.avail circle {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.seat.avail:hover circle {
+  fill: var(--sun);
+}
+
+.seat.mine circle {
+  fill: var(--pink);
+  stroke: var(--ink);
+  stroke-width: 2;
+  transform: scale(1.22);
+}
+
+.seat.held circle {
+  fill: var(--sun);
+  stroke: var(--ink);
+  stroke-dasharray: 3 2;
+  stroke-width: 2;
+  animation: seat-pulse 1.2s infinite;
+}
+
+.seat.sold {
+  cursor: not-allowed;
+}
+
+.seat.sold circle {
+  fill: var(--sold);
+  stroke: none;
+}
+
+.seat text {
+  font: 700 12px 'Figtree', sans-serif;
+  fill: var(--ink);
+  pointer-events: none;
+  text-anchor: middle;
+}
+
+.seat.mine text {
+  fill: #ffffff;
+}
+
+.seat.dim {
+  opacity: 0.16;
+}
+
+@keyframes seat-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Perforated yellow digital pass card */
+.riso-pass {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  background: var(--sun);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  position: relative;
+}
+
+.riso-pass::before,
+.riso-pass::after {
+  content: "";
+  position: absolute;
+  right: 130px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+
+.riso-pass::before {
+  top: -12px;
+}
+
+.riso-pass::after {
+  bottom: -12px;
+}
+
+.riso-pass-stub {
+  border-left: 3px dashed var(--ink);
+  background: #ffffff;
+  border-radius: 0 18px 18px 0;
+}
+
+@media (max-width: 520px) {
+  .riso-pass {
+    grid-template-columns: 1fr;
+  }
+  .riso-pass::before,
+  .riso-pass::after {
+    display: none;
+  }
+  .riso-pass-stub {
+    border-left: 0;
+    border-top: 3px dashed var(--ink);
+    border-radius: 0 0 18px 18px;
+  }
+}
