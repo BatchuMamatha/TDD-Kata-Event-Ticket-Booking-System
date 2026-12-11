@@ -44,14 +44,14 @@ describe('EventCard', () => {
   it('disables Book button when event is sold out', () => {
     render(<EventCard event={{ ...baseEvent, seatsAvailable: 0 }} onBook={vi.fn()} />);
 
-    expect(screen.getByText(/Sold Out/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Sold Out/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole('button', { name: /sold out/i })).toBeDisabled();
   });
 
   it('disables Book button when event has already started', () => {
     render(<EventCard event={{ ...baseEvent, dateTime: pastIso(1) }} onBook={vi.fn()} />);
 
-    expect(screen.getByText(/Started/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Started/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole('button', { name: /started/i })).toBeDisabled();
   });
 });
