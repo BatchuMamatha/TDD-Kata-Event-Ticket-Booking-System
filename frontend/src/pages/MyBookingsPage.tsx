@@ -102,31 +102,31 @@ export function MyBookingsPage() {
                 key={booking.id}
                 className={`riso-pass ${isCancelled ? 'opacity-70 saturate-50' : ''}`}
               >
-                <div className="p-4">
+                <div className="p-4 text-[#1b1464]">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
                     <span className="capitalize">
                       {booking.category} · {formatDateTime(booking.eventDateTime)}
                     </span>
                     <span
-                      className={`rounded-full border border-[var(--ink)] px-2 py-0.5 text-[10px] font-extrabold uppercase ${
-                        isCancelled ? 'bg-[#ffe4ec] text-[#9d0b3a]' : 'bg-white text-[var(--ink)]'
+                      className={`rounded-full border border-[#1b1464] px-2 py-0.5 text-[10px] font-extrabold uppercase ${
+                        isCancelled ? 'bg-[#ffe4ec] text-[#9d0b3a]' : 'bg-white text-[#1b1464]'
                       }`}
                     >
                       {booking.status}
                     </span>
                   </div>
 
-                  <h2 className="mt-1.5 text-2xl font-extrabold text-[var(--ink)]">
+                  <h2 className="mt-1.5 text-2xl font-extrabold text-[#1b1464]">
                     {booking.eventName}
                   </h2>
 
-                  <p className="mt-1 text-xs font-medium text-[var(--ink)]/80">{booking.venue}</p>
+                  <p className="mt-1 text-xs font-medium text-[#1b1464]/80">{booking.venue}</p>
 
-                  <div className="font-display mt-3 text-xl font-extrabold text-[var(--ink)]">
+                  <div className="font-display mt-3 text-xl font-extrabold text-[#1b1464]">
                     {booking.tickets} {booking.tickets === 1 ? 'Ticket' : 'Tickets'} · Paid{' '}
                     {formatCurrency(booking.totalPrice)}
                   </div>
-                  <p className="text-xs text-[var(--ink)]/75">
+                  <p className="text-xs text-[#1b1464]/80">
                     Pass {passCode} ({formatCurrency(booking.unitPrice)} each)
                   </p>
 
@@ -134,7 +134,7 @@ export function MyBookingsPage() {
                     <button
                       type="button"
                       onClick={() => handleCopyPassId(passCode)}
-                      className="rounded-xl border-2 border-[var(--ink)] bg-white/70 px-3 py-1 text-xs font-bold text-[var(--ink)] hover:bg-white"
+                      className="rounded-xl border-2 border-[#1b1464] bg-white/80 px-3 py-1 text-xs font-bold text-[#1b1464] hover:bg-white"
                     >
                       Copy ticket ID
                     </button>
@@ -146,14 +146,14 @@ export function MyBookingsPage() {
                             type="button"
                             disabled={cancellingId === booking.id}
                             onClick={() => handleConfirmCancel(booking.id)}
-                            className="rounded-xl border-2 border-[var(--ink)] bg-[var(--pink)] px-3 py-1 text-xs font-bold text-white"
+                            className="rounded-xl border-2 border-[#1b1464] bg-[var(--pink)] px-3 py-1 text-xs font-bold text-white"
                           >
                             {cancellingId === booking.id ? 'Cancelling...' : 'Confirm Cancel'}
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmingId(null)}
-                            className="rounded-xl border-2 border-[var(--ink)] bg-white px-3 py-1 text-xs font-bold text-[var(--ink)]"
+                            className="rounded-xl border-2 border-[#1b1464] bg-white px-3 py-1 text-xs font-bold text-[#1b1464]"
                           >
                             Keep
                           </button>
@@ -162,7 +162,7 @@ export function MyBookingsPage() {
                         <button
                           type="button"
                           onClick={() => setConfirmingId(booking.id)}
-                          className="rounded-xl border-2 border-[var(--ink)] bg-transparent px-3 py-1 text-xs font-bold text-[var(--ink)] hover:bg-white/60"
+                          className="rounded-xl border-2 border-[#1b1464] bg-transparent px-3 py-1 text-xs font-bold text-[#1b1464] hover:bg-white/60"
                         >
                           Cancel booking
                         </button>
