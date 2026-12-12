@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { closeDatabase, createDatabase } from './database.js';
@@ -9,26 +10,55 @@ import { AuthService } from '../services/AuthService.js';
 const daysFromNow = (days: number): string =>
   new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
 
+export interface SeedOptions {
+  jwtSecret?: string;
+  adminEmail?: string;
+  adminPassword?: string;
+  userEmail?: string;
+  userPassword?: string;
+}
+
+export interface SeedResult {
+  adminEmail: string;
+  adminPassword: string;
+  userEmail: string;
+  userPassword: string;
+}
+
+function resolveSeedPassword(envValue: string | undefined): string {
+  const trimmed = envValue?.trim();
+  return trimmed && trimmed.length >= 6 ? trimmed : crypto.randomBytes(9).toString('base64url');
+}
+
 /**
  * Populates an idempotent baseline dataset (Admin, Demo User, and sample events)
- * for local development and manual QA verification.
+ * using environment variables or freshly generated local passwords.
  */
-export async function seedDatabase(db: DatabaseSync, jwtSecret = 'seed-secret'): Promise<void> {
+export async function seedDatabase(
+  db: DatabaseSync,
+  options: SeedOptions = {}
+): Promise<SeedResult> {
+  const jwtSecret = options.jwtSecret ?? 'seed-secret';
+  const adminEmail = options.adminEmail ?? process.env.SEED_ADMIN_EMAIL ?? 'admin@eventcraft.dev';
+  const adminPassword = resolveSeedPassword(options.adminPassword ?? process.env.SEED_ADMIN_PASSWORD);
+  const userEmail = options.userEmail ?? process.env.SEED_USER_EMAIL ?? 'alex@eventcraft.dev';
+  const userPassword = resolveSeedPassword(options.userPassword ?? process.env.SEED_USER_PASSWORD);
+
   const userRepo = new UserRepository(db);
   const authService = new AuthService(userRepo, jwtSecret);
   const eventRepo = new EventRepository(db);
 
   await authService.ensureAdmin({
     name: 'EventCraft Admin',
-    email: 'admin@eventcraft.dev',
-    password: 'Admin123!'
+    email: adminEmail,
+    password: adminPassword
   });
 
-  if (!userRepo.findByEmail('alex@eventcraft.dev')) {
+  if (!userRepo.findByEmail(userEmail)) {
     await authService.register({
       name: 'Alex Craft',
-      email: 'alex@eventcraft.dev',
-      password: 'User123!'
+      email: userEmail,
+      password: userPassword
     });
   }
 
@@ -85,6 +115,8 @@ export async function seedDatabase(db: DatabaseSync, jwtSecret = 'seed-secret'):
       eventRepo.create(event);
     }
   }
+
+  return { adminEmail, adminPassword, userEmail, userPassword };
 }
 
 const isExecutedDirectly =
@@ -93,9 +125,13 @@ const isExecutedDirectly =
 if (isExecutedDirectly) {
   const dbPath = path.resolve(process.env.DB_PATH ?? './data/events.db');
   const db = createDatabase(dbPath);
-  seedDatabase(db, process.env.JWT_SECRET ?? 'dev-super-secret-change-in-production')
-    .then(() => {
+  seedDatabase(db, {
+    jwtSecret: process.env.JWT_SECRET ?? 'dev-super-secret-change-in-production'
+  })
+    .then((result) => {
       console.log(`Seeded database at ${dbPath}`);
+      console.log(`Admin account: ${result.adminEmail} (password: ${result.adminPassword})`);
+      console.log(`Demo user:     ${result.userEmail} (password: ${result.userPassword})`);
       closeDatabase(db);
     })
     .catch((err) => {

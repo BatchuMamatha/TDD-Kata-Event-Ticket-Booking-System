@@ -22,9 +22,16 @@ export function LoginPage() {
     }
   };
 
+  const demoUserEmail = import.meta.env.VITE_DEMO_USER_EMAIL ?? 'alex@eventcraft.dev';
+  const demoUserPassword = import.meta.env.VITE_DEMO_USER_PASSWORD ?? '';
+  const demoAdminEmail = import.meta.env.VITE_DEMO_ADMIN_EMAIL ?? 'admin@eventcraft.dev';
+  const demoAdminPassword = import.meta.env.VITE_DEMO_ADMIN_PASSWORD ?? '';
+
   const fillDemo = (demoEmail: string, demoPassword: string) => {
     setEmail(demoEmail);
-    setPassword(demoPassword);
+    if (demoPassword) {
+      setPassword(demoPassword);
+    }
     setError(null);
   };
 
@@ -96,19 +103,19 @@ export function LoginPage() {
 
         <div className="mt-6 rounded-2xl border-2 border-[var(--line)] bg-[var(--paper)] p-3.5">
           <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
-            Seeded Demo Quick-Fill
+            Seeded Demo Accounts
           </p>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
-              onClick={() => fillDemo('alex@eventcraft.dev', 'User123!')}
+              onClick={() => fillDemo(demoUserEmail, demoUserPassword)}
               className="rounded-xl border-2 border-[var(--ink)] bg-[var(--card)] px-2.5 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-[var(--sun)] hover:text-[#1b1464]"
             >
               Demo User
             </button>
             <button
               type="button"
-              onClick={() => fillDemo('admin@eventcraft.dev', 'Admin123!')}
+              onClick={() => fillDemo(demoAdminEmail, demoAdminPassword)}
               className="rounded-xl border-2 border-[var(--ink)] bg-[var(--mint)] px-2.5 py-1.5 text-xs font-bold text-[#06281f] hover:brightness-105"
             >
               Demo Admin

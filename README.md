@@ -156,13 +156,15 @@ npm run dev
 ```
 Open **`http://localhost:5173`** in your browser. (Vite automatically proxies `/api/*` requests to `http://localhost:5000`.)
 
-### Seeded Demo Credentials
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Standard User** | `alex@eventcraft.dev` | `User123!` |
-| **Admin** | `admin@eventcraft.dev` | `Admin123!` |
+### Seeded Demo Accounts
+Running `npm run seed` in `backend/` reads `SEED_ADMIN_PASSWORD` and `SEED_USER_PASSWORD` from `backend/.env` (or generates random local passwords and prints them in the terminal if omitted):
 
-*(Quick-fill buttons for both demo accounts are also available directly on the Login page.)*
+| Role | Email | Password Source |
+| :--- | :--- | :--- |
+| **Standard User** | `alex@eventcraft.dev` | `SEED_USER_PASSWORD` in `.env` or printed by `npm run seed` |
+| **Admin** | `admin@eventcraft.dev` | `SEED_ADMIN_PASSWORD` in `.env` or printed by `npm run seed` |
+
+*(You can also create a standard account directly from the `/register` screen.)*
 
 ---
 
