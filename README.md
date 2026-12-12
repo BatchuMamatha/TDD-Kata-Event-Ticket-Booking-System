@@ -227,4 +227,10 @@ AI significantly accelerated boilerplate setup (Express wiring, Zod schemas, Tai
 
 ## AI Chat History (`prompts/`)
 
-Per assessment guidelines, place the raw, unedited export of your AI session(s) inside a `prompts/` folder at the repository root before creating your final Git push or bundle.
+Per assessment guidelines, the raw, unedited AI session transcript is included in [`prompts/antigravity-session-transcript.jsonl`](prompts/antigravity-session-transcript.jsonl).
+
+---
+
+## License
+
+Copyright (c) 2026 **Batchu Mamatha**. All Rights Reserved. See [LICENSE](LICENSE) for details.
